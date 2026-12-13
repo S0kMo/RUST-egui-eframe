@@ -1,0 +1,21 @@
+[package]
+name = "phantom"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+aes-gcm = "0.10"
+base64 = "0.22"
+serde_json = "1"
+ureq = { version = "2.10", default-features = false, features = ["tls", "gzip"] }
+
+[build-dependencies]
+embed-resource = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
